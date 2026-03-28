@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumière — Artisan Candle Shop</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="logo">Lumière</a>
+      <nav class="nav">
+        <a href="#products">Shop</a>
+        <a href="#about">Our Story</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header__actions">
+        <div class="auth-area" id="authArea">
+          <button class="btn btn--outline btn--sm" id="loginBtn">Sign In</button>
+        </div>
+        <button class="cart-btn" id="cartToggle" aria-label="Open cart">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="hero__text">
+        <h1>Illuminate<br/>Your World<br/><span>With Warmth</span></h1>
+        <p>Hand-poured, small-batch candles crafted with natural soy wax and the finest fragrance oils. Every flame tells a story.</p>
+        <a href="#products" class="btn btn--primary">Explore Collection</a>
+      </div>
+      <div class="hero__visual">
+        <div class="hero__blob"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="categories" id="categories">
+    <div class="container">
+      <div class="category-pills" id="categoryPills">
+        <button class="pill pill--active" data-cat="all">All</button>
+        <button class="pill" data-cat="soy">Soy Candles</button>
+        <button class="pill" data-cat="beeswax">Beeswax</button>
+        <button class="pill" data-cat="sets">Gift Sets</button>
+        <button class="pill" data-cat="accessories">Accessories</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="products-section" id="products">
+    <div class="container">
+      <h2 class="section-title">Our Collection</h2>
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container about__inner">
+      <div class="about__text">
+        <h2>Crafted with Love,<br/>Burned with Care</h2>
+        <p class="about__intro">Every Lumière candle is hand-poured in small batches using 100% natural soy wax, cotton wicks, and premium fragrance oils — free from toxins and paraben.</p>
+        <ul class="feature-list">
+          <li><span class="icon">✦</span> 100% natural soy & beeswax</li>
+          <li><span class="icon">✦</span> Free shipping on orders over $50</li>
+          <li><span class="icon">✦</span> Reusable glass & ceramic vessels</li>
+          <li><span class="icon">✦</span> Handmade in small batches</li>
+        </ul>
+      </div>
+      <div class="about__stats">
+        <div class="stat"><span class="stat__num">8k+</span><span class="stat__label">Happy Customers</span></div>
+        <div class="stat"><span class="stat__num">60+</span><span class="stat__label">Scents</span></div>
+        <div class="stat"><span class="stat__num">100%</span><span class="stat__label">Natural Wax</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container contact__inner">
+      <h2>Get In Touch</h2>
+      <p>Have questions? We'd love to hear from you.</p>
+      <form class="contact-form" id="contactForm">
+        <div class="form-row">
+          <input type="text" placeholder="Your Name" required />
+          <input type="email" placeholder="Email Address" required />
+        </div>
+        <textarea placeholder="Your Message" rows="4" required></textarea>
+        <button type="submit" class="btn btn--primary">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="logo">Lumière</span>
+      <p>© 2026 Lumière Candles. Hand-poured with love.</p>
+      <div class="footer__links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Shipping</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer__header">
+      <h3>Your Cart</h3>
+      <button class="close-btn" id="cartClose" aria-label="Close cart">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p class="cart-empty">Your cart is empty.</p>
+    </div>
+    <div class="cart-drawer__footer" id="cartFooter" style="display:none">
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <button class="btn btn--primary btn--full" id="checkoutBtn">Checkout</button>
+    </div>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+
+  <!-- PRODUCT MODAL -->
+  <div class="modal" id="productModal">
+    <div class="modal__box">
+      <button class="close-btn modal__close" id="modalClose">✕</button>
+      <div class="modal__content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- AUTH MODAL -->
+  <div class="modal" id="authModal">
+    <div class="modal__box modal__box--narrow">
+      <button class="close-btn modal__close" id="authModalClose">✕</button>
+      <div class="auth-tabs">
+        <button class="auth-tab auth-tab--active" id="tabLogin" onclick="switchTab('login')">Sign In</button>
+        <button class="auth-tab" id="tabRegister" onclick="switchTab('register')">Register</button>
+      </div>
+
+      <!-- LOGIN -->
+      <div id="formLogin">
+        <p class="auth-subtitle">Welcome back</p>
+        <div class="auth-field"><input type="email" id="loginEmail" placeholder="Email address" /></div>
+        <div class="auth-field"><input type="password" id="loginPassword" placeholder="Password" /></div>
+        <p class="auth-error" id="loginError"></p>
+        <button class="btn btn--primary btn--full" onclick="doLogin()">Sign In</button>
+      </div>
+
+      <!-- REGISTER -->
+      <div id="formRegister" style="display:none">
+        <p class="auth-subtitle">Create your account</p>
+        <div class="auth-field"><input type="text" id="regName" placeholder="Full name" /></div>
+        <div class="auth-field"><input type="email" id="regEmail" placeholder="Email address" /></div>
+        <div class="auth-field"><input type="password" id="regPassword" placeholder="Password" /></div>
+        <p class="auth-error" id="registerError"></p>
+        <button class="btn btn--primary btn--full" onclick="doRegister()">Create Account</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
