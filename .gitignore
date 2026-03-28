@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.pyo
+shop.db
+*.db
+.env
+backend/static/uploads/
